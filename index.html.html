@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uche Onyx Ekwugha — Public Health Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #c8440a;
+    --accent2: #1a5c3a;
+    --muted: #7a7265;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--line);
+  }
+
+  .hero-right {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c8440a22 0%, transparent 70%);
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 50%;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-top: 40px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 32px;
+    color: var(--muted);
+  }
+
+  .hero-contact {
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+  .contact-link {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(245,240,232,0.1);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 60px;
+  }
+
+  .hero-stat {
+    padding: 30px;
+    background: var(--ink);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .stat-num span {
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 8px;
+    font-weight: 300;
+    max-width: 120px;
+    line-height: 1.4;
+  }
+
+  .hero-summary {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTION STRUCTURE */
+  section {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 40px 60px 30px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  /* IMPACT METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: none;
+  }
+
+  .metric-card {
+    padding: 50px 40px;
+    border-right: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .metric-card:last-child { border-right: none; }
+
+  .metric-card:hover { background: rgba(200, 68, 10, 0.04); }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.4s ease;
+  }
+
+  .metric-card:hover::before { height: 100%; }
+
+  .metric-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .metric-big sup {
+    font-size: 28px;
+    vertical-align: super;
+    color: var(--accent);
+  }
+
+  .metric-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
+    max-width: 160px;
+  }
+
+  /* EXPERIENCE */
+  .experience-list { padding: 0 60px; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 60px;
+    padding: 50px 0;
+    border-bottom: 1px solid var(--line);
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta { position: relative; }
+
+  .exp-org {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .exp-role-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exp-role-tag.green { background: var(--accent2); }
+  .exp-role-tag.dark { background: var(--ink); }
+
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3a3530;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .highlight {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    margin: 0 60px;
+  }
+
+  .skill-block {
+    padding: 40px;
+    background: var(--paper);
+  }
+
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    font-family: 'DM Mono', monospace;
+    color: var(--ink);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-pill:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 20px 0;
+    overflow: hidden;
+    background: var(--ink);
+    border-bottom: none;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: rgba(245,240,232,0.25);
+    flex-shrink: 0;
+  }
+
+  .marquee-item span { color: var(--accent); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* FOOTER */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: none;
+  }
+
+  .footer-left {
+    padding: 80px 60px;
+    border-right: 1px solid var(--line);
+  }
+
+  .footer-right {
+    padding: 80px 60px;
+    background: var(--accent);
+    color: white;
+  }
+
+  .footer-right .tag { color: rgba(255,255,255,0.6); }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-top: 20px;
+  }
+
+  .footer-left .cta-title { color: var(--ink); }
+  .footer-right .cta-title { color: white; }
+
+  .cta-links {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cta-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: gap 0.2s;
+  }
+
+  .cta-link:hover { gap: 20px; }
+
+  .cta-link .arrow {
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+    position: relative;
+    transition: width 0.2s;
+  }
+
+  .cta-link:hover .arrow { width: 45px; }
+
+  .cta-link .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    width: 6px; height: 6px;
+    border-right: 1px solid var(--accent);
+    border-top: 1px solid var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .footer-right .cta-link { color: white; }
+  .footer-right .cta-link .arrow { background: white; }
+  .footer-right .cta-link .arrow::after {
+    border-color: white;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    backdrop-filter: blur(10px);
+    background: rgba(245,240,232,0.85);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* PUSH DOWN FOR NAV */
+  .hero { padding-top: 70px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 70px; }
+    .hero-left, .hero-right { padding: 50px 24px; }
+    .hero-right { min-height: 80vh; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .section-header { padding: 30px 24px 20px; }
+    .experience-list { padding: 0 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 20px; }
+    .skills-grid { grid-template-columns: 1fr; margin: 0 24px; }
+    .footer { grid-template-columns: 1fr; }
+    .footer-left, .footer-right { padding: 60px 24px; }
+    .metric-card { padding: 30px 20px; }
+    .metric-big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">U. O. EKWUGHA</span>
+  <ul class="nav-links">
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <span class="tag">Public Health · Project Management · M&E</span>
+      <h1 class="hero-name">Uche<br><em>Onyx</em><br>Ekwugha</h1>
+      <p class="hero-title">Assistant Project Manager · Boston, MA</p>
+    </div>
+    <div class="hero-contact">
+      <a href="tel:+17816152290" class="contact-link">+1 (781) 615-2290</a>
+      <a href="mailto:onyxuche@gmail.com" class="contact-link">onyxuche@gmail.com</a>
+      <a href="https://www.linkedin.com/in/uekwugha" class="contact-link" target="_blank">linkedin.com/in/uekwugha</a>
+      <a href="https://sites.google.com/view/ucheekwugha/home" class="contact-link" target="_blank">Portfolio Website</a>
+      <p style="margin-top:20px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">No visa sponsorship required</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Years in healthcare project management</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">12<span>K</span></div>
+        <div class="stat-label">Pregnant women reached for HIV testing</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">HIV treatment linkage rate achieved</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">29<span></span></div>
+        <div class="stat-label">LGAs with resolved supply chain bottlenecks</div>
+      </div>
+    </div>
+    <p class="hero-summary">
+      A results-driven public health professional with deep expertise in TB/HIV program management, M&E frameworks, and community health scale-up. Translates complex field data into decisions that save lives — across 29+ local governments, 180+ trained staff, and thousands of patients reached.
+    </p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">TB/HIV Integration <span>✦</span></span>
+    <span class="marquee-item">Operational Research <span>✦</span></span>
+    <span class="marquee-item">Supply Chain Management <span>✦</span></span>
+    <span class="marquee-item">DHIS2 · MATS · CommTB <span>✦</span></span>
+    <span class="marquee-item">Stakeholder Coordination <span>✦</span></span>
+    <span class="marquee-item">M&E Frameworks <span>✦</span></span>
+    <span class="marquee-item">Program Scale-Up <span>✦</span></span>
+    <span class="marquee-item">Community Health <span>✦</span></span>
+    <span class="marquee-item">TB/HIV Integration <span>✦</span></span>
+    <span class="marquee-item">Operational Research <span>✦</span></span>
+    <span class="marquee-item">Supply Chain Management <span>✦</span></span>
+    <span class="marquee-item">DHIS2 · MATS · CommTB <span>✦</span></span>
+    <span class="marquee-item">Stakeholder Coordination <span>✦</span></span>
+    <span class="marquee-item">M&E Frameworks <span>✦</span></span>
+    <span class="marquee-item">Program Scale-Up <span>✦</span></span>
+    <span class="marquee-item">Community Health <span>✦</span></span>
+  </div>
+</div>
+
+<!-- IMPACT METRICS -->
+<section id="impact">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Impact by the Numbers</h2>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card fade-in">
+      <div class="metric-big">45<sup>%</sup></div>
+      <p class="metric-desc">Increase in TB/DR-TB screening volume across 6 LGAs via state-wide scale-up</p>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-big">96<sup>%</sup></div>
+      <p class="metric-desc">Data reporting accuracy achieved, up from 78% baseline</p>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-big">50<sup>%</sup></div>
+      <p class="metric-desc">Reduction in reporting delays after training 210 frontline staff on digital tools</p>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-big">22<sup>%</sup></div>
+      <p class="metric-desc">Resource waste reduction through optimized allocation of maternal health packs</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="experience-list">
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-org">Association for Reproductive & Family Health</div>
+        <div class="exp-period">Jul 2024 — Aug 2025</div>
+        <div class="exp-role-tag">Assistant PM</div>
+      </div>
+      <div class="exp-content">
+        <h3>Scaling TB/HIV Services Across State Programs</h3>
+        <ul class="exp-bullets">
+          <li>Led <span class="highlight">2 applied operational research studies</span> on DR-TB treatment retention and integrated TB-HIV care; findings presented at national and international conferences to revise state protocols.</li>
+          <li>Drove state-wide scale-up of community TB/DR-TB, HIV, and PPM services across all 6 LGAs, <span class="highlight">increasing screening volume by 45%</span> and improving data reporting accuracy from 78% to 96%.</li>
+          <li>Partnered with STBLCP and SASCP to launch integrated TB-HIV service models; trained <span class="highlight">180+ facility staff</span> to strengthen program sustainability.</li>
+          <li>Facilitated HIV testing for <span class="highlight">12,000+ pregnant women</span> during outreach campaigns, achieving a <span class="highlight">100% treatment linkage rate</span> for all 287 identified HIV-positive patients.</li>
+          <li>Maintained real-time DR-TB patient line listings; resolved 92% of supply chain bottlenecks to <span class="highlight">eliminate stockouts</span> across 29 LGAs.</li>
+          <li>Managed monthly budgets and work plans; optimized maternal pack allocation to <span class="highlight">reduce resource waste by 22%</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-org">DevPact Consult</div>
+        <div class="exp-period">May 2022 – Jul 2023<br>Feb 2024 – Jun 2024</div>
+        <div class="exp-role-tag dark">Technical PM</div>
+      </div>
+      <div class="exp-content">
+        <h3>Cross-Functional Technical Project Leadership</h3>
+        <ul class="exp-bullets">
+          <li>Led cross-functional teams of 16 to deliver complex technical projects <span class="highlight">100% on time and within budget</span>.</li>
+          <li>Analyzed project data using Excel and Tableau to <span class="highlight">boost team productivity by 15%</span> on key deliverables.</li>
+          <li>Managed stakeholder communications for 4 high-level clients, producing data-driven reports with actionable milestone insights.</li>
+          <li>Translated technical data into project strategies, contributing to <span class="highlight">32% growth</span> in DevPact Consult's service portfolio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-org">Dawn of Life Foundation</div>
+        <div class="exp-period">Aug 2023 — Jan 2024</div>
+        <div class="exp-role-tag green">M&E Officer</div>
+      </div>
+      <div class="exp-content">
+        <h3>Monitoring, Evaluation & Evidence-Based Reporting</h3>
+        <ul class="exp-bullets">
+          <li>Directed qualitative and quantitative data collection to monitor program outcomes across multiple projects.</li>
+          <li>Conducted routine field visits across <span class="highlight">197 sites</span> to validate data integrity and evaluate community health interventions.</li>
+          <li>Implemented M&E frameworks with a team of 10 stakeholders, achieving <span class="highlight">100% compliance</span> with technical reporting timelines.</li>
+          <li>Produced <span class="highlight">10+ technical reports</span> enabling leadership to make evidence-based decisions improving service delivery.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-org">Baabos Consulting</div>
+        <div class="exp-period">Oct 2019 — May 2022</div>
+        <div class="exp-role-tag dark">Field Monitoring</div>
+      </div>
+      <div class="exp-content">
+        <h3>Field Research Leadership & Data Quality</h3>
+        <ul class="exp-bullets">
+          <li>Supervised field research teams of <span class="highlight">23 enumerators</span>, delivering training on data collection tools, methodologies, and integrity protocols.</li>
+          <li>Conducted <span class="highlight">50+ in-depth interviews and focus group discussions</span> informing program adjustments across 5 project sites.</li>
+          <li>Managed data collation, cleaning, and analysis using Dedoose, Excel, and PowerBI, achieving <span class="highlight">100% accuracy</span> in quantitative/qualitative datasets.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Core Competencies</h2>
+  </div>
+  <div class="skills-grid" style="margin-bottom:0; margin-top:30px; margin-bottom: 60px;">
+    <div class="skill-block fade-in">
+      <div class="skill-category">Research & Evaluation</div>
+      <div class="skill-items">
+        <span class="skill-pill">Mixed-Methods Research</span>
+        <span class="skill-pill">Gap Analysis</span>
+        <span class="skill-pill">Program Evaluation</span>
+        <span class="skill-pill">M&E Frameworks</span>
+        <span class="skill-pill">KPI Tracking</span>
+        <span class="skill-pill">Data Quality Audits</span>
+      </div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="skill-category">Project Management</div>
+      <div class="skill-items">
+        <span class="skill-pill">Strategic Planning</span>
+        <span class="skill-pill">Risk Management</span>
+        <span class="skill-pill">Stakeholder Coordination</span>
+        <span class="skill-pill">Budget Management</span>
+        <span class="skill-pill">Work Plan Development</span>
+        <span class="skill-pill">SOP Compliance</span>
+      </div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="skill-category">Health Systems & Tools</div>
+      <div class="skill-items">
+        <span class="skill-pill">DHIS2</span>
+        <span class="skill-pill">MATS</span>
+        <span class="skill-pill">CommTB</span>
+        <span class="skill-pill">Excel Dashboards</span>
+        <span class="skill-pill">Tableau</span>
+        <span class="skill-pill">PowerBI</span>
+        <span class="skill-pill">Dedoose</span>
+        <span class="skill-pill">Supply Chain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section>
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div style="padding: 50px 60px; display:flex; gap: 60px; align-items: flex-start;">
+    <div style="flex:1;">
+      <div class="tag" style="margin-bottom:12px;">Master of Science</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;">Public Administration</h3>
+      <p style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px;">University of Abuja, FCT, Nigeria</p>
+      <p style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-top:4px;">Conferred October 2024</p>
+    </div>
+    <div style="flex:2; font-size:14px;line-height:1.7;color:#3a3530;padding-top:8px;">
+      Specialized in public sector management with applied focus on health program administration, governance structures, and policy implementation in complex environments.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<section id="contact" class="footer">
+  <div class="footer-left">
+    <span class="tag">Open to Opportunities</span>
+    <h2 class="cta-title">Let's build healthier communities together.</h2>
+    <div class="cta-links">
+      <a href="mailto:onyxuche@gmail.com" class="cta-link">
+        <span class="arrow"></span>
+        onyxuche@gmail.com
+      </a>
+      <a href="tel:+17816152290" class="cta-link">
+        <span class="arrow"></span>
+        +1 (781) 615-2290
+      </a>
+      <a href="https://sites.google.com/view/ucheekwugha/home" target="_blank" class="cta-link">
+        <span class="arrow"></span>
+        Portfolio Website
+      </a>
+    </div>
+  </div>
+  <div class="footer-right">
+    <span class="tag">Connect</span>
+    <h2 class="cta-title">View full profile on LinkedIn.</h2>
+    <div class="cta-links">
+      <a href="https://www.linkedin.com/in/uekwugha" target="_blank" class="cta-link" style="color:white;">
+        <span class="arrow" style="background:white;"></span>
+        linkedin.com/in/uekwugha
+      </a>
+    </div>
+    <p style="margin-top:60px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.4);">Based in Dorchester, MA, USA · No Visa Sponsorship Required</p>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Animate numbers on scroll
+  function animateNumber(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1500;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+</script>
+
+</body>
+</html>
